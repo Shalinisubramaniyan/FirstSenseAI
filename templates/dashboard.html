@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FirstSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="container navbar-inner">
+        <a href="{{ url_for('dashboard') }}" class="nav-brand">
+            <span>🚑 FirstSense AI</span>
+            <span class="brand-badge">Gemini Powered</span>
+        </a>
+        <div class="nav-user-actions">
+            <span class="user-welcome">Welcome, <strong>{{ user_name }}</strong></span>
+            <a href="{{ url_for('history') }}" class="btn btn-secondary">
+                📋 View History
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Visible Medical Disclaimer Banner -->
+    <div class="disclaimer-banner">
+        <div>⚠️</div>
+        <div>
+            <strong>Medical Disclaimer:</strong> FirstSense AI provides general first-aid information and is not a substitute for professional medical advice. In an emergency, contact local emergency services (e.g., 911 / 112 / 108) or seek immediate medical care.
+        </div>
+    </div>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Consultation Workspace -->
+    <div class="dashboard-layout">
+        <div class="app-card">
+            <div class="card-header">
+                <h2 class="card-title">🩺 Describe Your Injury or Condition</h2>
+                <p class="card-subtitle">Enter your symptoms or situation in natural language to receive step-by-step first-aid guidance.</p>
+            </div>
+
+            <!-- Quick Scenario Suggestion Chips -->
+            <div class="quick-prompts">
+                <span class="prompt-chip" data-prompt="I accidentally burned my hand with hot water while making tea.">🔥 Burn with hot water</span>
+                <span class="prompt-chip" data-prompt="I accidentally cut my finger with a kitchen knife and it is bleeding.">🩹 Bleeding finger cut</span>
+                <span class="prompt-chip" data-prompt="I twisted my ankle while jogging and it is swollen and painful to walk on.">🦴 Sprained ankle</span>
+                <span class="prompt-chip" data-prompt="Someone was stung by a bee, the area is swollen and red with mild pain.">🐝 Bee sting</span>
+                <span class="prompt-chip" data-prompt="I have been out in extreme heat and feel dizzy, thirsty, and slightly nauseous.">☀️ Heat exhaustion</span>
+            </div>
+
+            <div class="input-wrapper">
+                <textarea 
+                    id="userMessage" 
+                    class="query-textarea" 
+                    placeholder="Describe your injury or condition... (e.g., I accidentally burned my hand with hot water.)"
+                    rows="4"
+                ></textarea>
+            </div>
+
+            <div class="input-actions">
+                <button type="button" id="submitBtn" class="btn btn-primary">
+                    Get First Aid
+                </button>
+            </div>
+
+            <!-- Loading Spinner State -->
+            <div id="loadingIndicator" class="loading-indicator">
+                <div class="spinner"></div>
+                <span>Analyzing symptoms with Gemini AI and formulating first-aid steps...</span>
+            </div>
+
+            <!-- AI Response Display Area -->
+            <div id="responseContainer" class="response-container">
+                <div class="response-card">
+                    <div class="response-header">
+                        <h3>📋 AI First-Aid Guidance</h3>
+                        <button type="button" id="copyBtn" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">
+                            Copy Advice
+                        </button>
+                    </div>
+                    <div id="responseContent" class="response-body">
+                        <!-- AI Response will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation History - FirstSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="container navbar-inner">
+        <a href="{{ url_for('dashboard') }}" class="nav-brand">
+            <span>🚑 FirstSense AI</span>
+            <span class="brand-badge">Gemini Powered</span>
+        </a>
+        <div class="nav-user-actions">
+            <span class="user-welcome">Logged in as <strong>{{ user_name }}</strong></span>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                ← Back to Dashboard
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Visible Medical Disclaimer Banner -->
+    <div class="disclaimer-banner">
+        <div>⚠️</div>
+        <div>
+            <strong>Medical Disclaimer:</strong> Past consultation records are for personal reference only and do not replace professional medical evaluations.
+        </div>
+    </div>
+
+    <div class="history-header-bar">
+        <div>
+            <h2 class="card-title">📜 Past Consultations</h2>
+            <p class="card-subtitle">Review your previous AI first-aid inquiries and recommendations.</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+            + New Consultation
+        </a>
+    </div>
+
+    <!-- History Consultations List -->
+    {% if consultations %}
+        <div class="history-list">
+            {% for item in consultations %}
+                <div class="history-card">
+                    <div class="history-meta">
+                        <span><strong>Consultation #{{ item['id'] }}</strong></span>
+                        <span>📅 {{ item['created_at'] }}</span>
+                    </div>
+
+                    <div class="history-query">
+                        <strong>Your Query:</strong>
+                        {{ item['user_message'] }}
+                    </div>
+
+                    <div class="history-response">
+                        {{ item['ai_response'] }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-history">
+            <div class="empty-icon">🩹</div>
+            <h3>No Past Consultations Found</h3>
+            <p>You haven't requested any first-aid guidance yet.</p>
+            <br>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                Start Your First Consultation
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

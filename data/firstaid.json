@@ -1,0 +1,57 @@
+[
+  {
+    "condition": "Minor Burn",
+    "symptoms": ["burn", "hot water", "fire", "steam", "heat", "scald"],
+    "description": "A superficial burn caused by heat exposure, resulting in red skin and pain without deep blistering.",
+    "first_aid": [
+      "Cool the burn under cool running water for 10-15 minutes.",
+      "Remove jewelry or tight items from the burned area.",
+      "Apply aloe vera gel or a gentle moisturizing lotion.",
+      "Cover loosely with a clean non-stick dressing."
+    ],
+    "avoid": [
+      "Do not apply ice directly to the burn.",
+      "Do not apply butter, grease, or oil.",
+      "Do not pop blisters."
+    ],
+    "severity": "Mild to Moderate",
+    "recommendation": "Monitor for signs of infection. If burn covers a large area or skin appears white/charred, seek immediate medical attention.",
+    "emergency": false
+  },
+  {
+    "condition": "Minor Cut / Laceration",
+    "symptoms": ["cut", "bleeding", "wound", "knife", "scrape", "laceration"],
+    "description": "A break or incision in the skin causing bleeding.",
+    "first_aid": [
+      "Apply gentle, direct pressure with a clean cloth to stop bleeding.",
+      "Clean the wound gently under running water.",
+      "Apply an antiseptic ointment.",
+      "Cover with a sterile adhesive bandage."
+    ],
+    "avoid": [
+      "Do not pick at scabs or probe the wound with unsterilized tools.",
+      "Do not remove deeply embedded objects yourself."
+    ],
+    "severity": "Mild",
+    "recommendation": "If bleeding does not stop after 10 minutes of direct pressure or if the wound is deep/gaping, visit an urgent care clinic.",
+    "emergency": false
+  },
+  {
+    "condition": "Sprained Ankle",
+    "symptoms": ["sprain", "twisted ankle", "swollen ankle", "joint pain", "twisted foot"],
+    "description": "Stretching or tearing of ligaments that support the ankle joint.",
+    "first_aid": [
+      "Rest the injured joint and avoid bearing weight.",
+      "Ice the area using a cold pack wrapped in a towel for 15-20 minutes.",
+      "Compress with an elastic bandage (not too tight).",
+      "Elevate the ankle above heart level when resting."
+    ],
+    "avoid": [
+      "Do not continue walking or exercising on the injured ankle.",
+      "Do not apply direct heat during the first 48 hours."
+    ],
+    "severity": "Moderate",
+    "recommendation": "If unable to bear any weight or if severe deformity/numbness is present, get an X-ray evaluation.",
+    "emergency": false
+  }
+]
